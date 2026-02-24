@@ -33,7 +33,7 @@ def login_view(request):
 @csrf_exempt
 @require_http_methods(["GET"])
 def tours_list(request):
-	tours = Tour.objects.filter(is_active=True)
+	tours = Tour.objects.filter(is_active=True).prefetch_related('images')
 	tours_data = [
 		{
 			'id': tour.id,
@@ -48,6 +48,7 @@ def tours_list(request):
 			'itinerary': tour.itinerary,
 			'included_services': tour.included_services,
 			'image_url': tour.image_url,
+			'images': [{'id': img.id, 'url': img.image_url} for img in tour.images.all()],
 			'instagram_url': tour.instagram_url,
 			'is_active': tour.is_active,
 			'created_at': tour.created_at.isoformat() if tour.created_at else None,

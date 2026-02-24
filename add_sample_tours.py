@@ -4,13 +4,14 @@ import django
 os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'migration.settings')
 django.setup()
 
-from core.models import Tour
+from core.models import Tour, TourImage
 from datetime import datetime, timedelta
 
-# Limpiar tours existentes
+# Limpiar tours e imágenes existentes
+TourImage.objects.all().delete()
 Tour.objects.all().delete()
 
-# Agua Blanca Adventures - Costa Rica Rafting & Kayaking Tours
+# Agua Blanca Adventures - Costa Rica Rafting & Kayaking Tours  
 tours_data = [
     {
         'name': 'Family Rafting – Savegre River',
@@ -38,9 +39,14 @@ tours_data = [
             'Full River Lunch (riverside burrito bar)',
             'Fresh fruit & natural beverages'
         ],
-        'image_url': '/river-adventure.jpeg',
+        'image_url': '/image00001.jpeg',
         'instagram_url': 'https://www.instagram.com/p/DTBkdmMj2rw/',
-        'is_active': True
+        'is_active': True,
+        'images': [
+            '/image00001.jpeg',
+            '/image00003.jpeg',
+            '/image00007.jpeg'
+        ]
     },
     {
         'name': 'Whitewater Adventure – Naranjo River (Chorro Section)',
@@ -66,9 +72,15 @@ tours_data = [
             'River snack & hydration',
             'Optional cliff jump activity'
         ],
-        'image_url': '/whitewater-extreme.jpeg',
+        'image_url': '/image00015.jpeg',
         'instagram_url': 'https://www.instagram.com/p/DTBkdmMj2rw/',
-        'is_active': True
+        'is_active': True,
+        'images': [
+            '/image00015.jpeg',
+            '/image00023.jpeg',
+            '/image00027.jpeg',
+            '/image00031.jpeg'
+        ]
     },
     {
         'name': 'Whitewater Rafting Adventure – Naranjo River (Classic Section)',
@@ -94,9 +106,14 @@ tours_data = [
             'Safety briefing',
             'River snack & hydration'
         ],
-        'image_url': '/whitewater-classic.jpeg',
+        'image_url': '/image00032.jpeg',
         'instagram_url': 'https://www.instagram.com/p/DTBkdmMj2rw/',
-        'is_active': True
+        'is_active': True,
+        'images': [
+            '/image00032.jpeg',
+            '/image00033.jpeg',
+            '/image00034.jpeg'
+        ]
     },
     {
         'name': 'Whitewater Kayaking – Costa Rica',
@@ -121,15 +138,30 @@ tours_data = [
             'Complete logistics & trip planning',
             'Safety briefing & on-river coaching'
         ],
-        'image_url': '/kayak-adventure.jpeg',
+        'image_url': '/image00037.jpeg',
         'instagram_url': 'https://www.instagram.com/p/DTBkdmMj2rw/',
-        'is_active': True
+        'is_active': True,
+        'images': [
+            '/image00037.jpeg',
+            '/image00001.jpeg',
+            '/image00023.jpeg',
+            '/image00027.jpeg'
+        ]
     }
 ]
 
-# Crear los tours
+# Crear los tours y sus imágenes
 for tour_data in tours_data:
+    # Extraer las imágenes antes de crear el tour
+    images_list = tour_data.pop('images', [])
+    
+    # Crear el tour
     tour = Tour.objects.create(**tour_data)
     print(f'✅ Created tour: {tour.name}')
+    
+    # Crear las imágenes para este tour
+    for image_url in images_list:
+        TourImage.objects.create(tour=tour, image_url=image_url)
+        print(f'  📷 Added image: {image_url}')
 
-print(f'\n🎉 Successfully created {Tour.objects.count()} tours!')
+print(f'\n🎉 Successfully created {Tour.objects.count()} tours with multiple images!')

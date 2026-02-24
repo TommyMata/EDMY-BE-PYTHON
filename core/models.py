@@ -23,3 +23,11 @@ class Tour(models.Model):
 
 	def __str__(self):
 		return self.name
+
+class TourImage(models.Model):
+	tour = models.ForeignKey(Tour, related_name='images', on_delete=models.CASCADE)
+	image_url = models.CharField(max_length=255)
+	created_at = models.DateTimeField(auto_now_add=True)
+
+	def __str__(self):
+		return f"{self.tour.name} - {self.image_url}"
